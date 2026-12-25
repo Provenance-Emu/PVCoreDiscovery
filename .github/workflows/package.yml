@@ -1,0 +1,18 @@
+name: Core discovery
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  discovery:
+    runs-on: xcode-27
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Exercise discovery on iOS Simulator
+        run: |
+          set -euo pipefail
+          udid=$(xcrun simctl list devices available -j | jq -er '[.devices[] | .[] | select(.name | startswith("iPhone"))][0].udid')
+          xcodebuild test -scheme PVCoreDiscovery-Package -destination "id=$udid" -only-testing:PVCoreLoaderTests CODE_SIGNING_ALLOWED=NO
