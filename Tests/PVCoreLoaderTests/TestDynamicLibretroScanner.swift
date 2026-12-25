@@ -22,7 +22,7 @@ final class TestDynamicLibretroScanner: XCTestCase {
         UserDefaults.standard.set(false, forKey: PVDynamicLibretroCoreScanner.featureFlagKey)
         defer { UserDefaults.standard.removeObject(forKey: PVDynamicLibretroCoreScanner.featureFlagKey) }
 
-        let original = CoreLoader.shared.getCorePlists()
+        let original = CoreLoader.getCorePlists()
         let merged   = CoreLoader.mergeDiscoveredLibretroCores(into: original)
 
         XCTAssertEqual(merged.count, original.count,
@@ -35,7 +35,7 @@ final class TestDynamicLibretroScanner: XCTestCase {
         UserDefaults.standard.set(true, forKey: PVDynamicLibretroCoreScanner.featureFlagKey)
         defer { UserDefaults.standard.removeObject(forKey: PVDynamicLibretroCoreScanner.featureFlagKey) }
 
-        let base      = CoreLoader.shared.getCorePlists()
+        let base      = CoreLoader.getCorePlists()
         let firstPass = CoreLoader.mergeDiscoveredLibretroCores(into: base)
         let secondPass = CoreLoader.mergeDiscoveredLibretroCores(into: firstPass)
 
@@ -56,7 +56,7 @@ final class TestDynamicLibretroScanner: XCTestCase {
         UserDefaults.standard.set(true, forKey: PVDynamicLibretroCoreScanner.featureFlagKey)
         defer { UserDefaults.standard.removeObject(forKey: PVDynamicLibretroCoreScanner.featureFlagKey) }
 
-        let base   = CoreLoader.shared.getCorePlists()
+        let base   = CoreLoader.getCorePlists()
         let merged = CoreLoader.mergeDiscoveredLibretroCores(into: base)
 
         // Every identifier that was present before the merge must still be present.
