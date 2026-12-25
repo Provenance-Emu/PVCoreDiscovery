@@ -1,3 +1,4 @@
+import PVCoreLoaderResources
 //  Converted to Swift 4 by Swiftify v4.1.6613 - https://objectivec2swift.com/
 //
 //  GameImporter.swift
@@ -294,7 +295,7 @@ public final class CoreLoader: Sendable {
         // Only register the native Mac binaries embedded by the shipping target.
         let resource = Bundle.main.url(forResource: "CatalystRetroArch", withExtension: "plist")
         #else
-        let resource = Bundle.module.url(forResource: "RetroArchCore", withExtension: "plist")
+        let resource = LoaderResources.bundle.url(forResource: "RetroArchCore", withExtension: "plist")
         #endif
         guard let url = resource else {
             DLOG("CoreLoader: RetroArchCore.plist not found in module bundle")

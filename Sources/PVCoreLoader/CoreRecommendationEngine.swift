@@ -1,3 +1,4 @@
+import PVCoreLoaderResources
 //
 //  CoreRecommendationEngine.swift
 //  PVCoreLoader
@@ -400,7 +401,7 @@ public final class CoreRecommendationEngine: Sendable {
 
     /// Loads `CoreCapabilities.json` as the enrichment/editorial data layer.
     private static func loadEnrichmentManifest() -> CoreCapabilitiesManifest? {
-        guard let url = Bundle.module.url(forResource: "CoreCapabilities", withExtension: "json") else {
+        guard let url = LoaderResources.bundle.url(forResource: "CoreCapabilities", withExtension: "json") else {
             WLOG("CoreCapabilities.json not found in PVCoreLoader bundle")
             return nil
         }
